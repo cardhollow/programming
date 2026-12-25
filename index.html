@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e1e2e">
+  <meta name="description" content="Programming — open and read coding guides. Shared links use the ?load= parameter to open a selected guide.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Programming">
+  <meta property="og:title" content="Programming">
+  <meta property="og:description" content="Open and read coding guides. Shared links use ?load= to open the selected guide.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/dark-society5/library/main/library-icon.png">
+  <meta property="og:image:alt" content="Programming icon">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Programming">
+  <meta name="twitter:description" content="Open and read coding guides. Shared links use ?load= to open the selected guide.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/dark-society5/library/main/library-icon.png">
+  <title>Programming</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2712%27%20fill%3D%27%231e1e2e%27/%3E%3Cpath%20d%3D%27M22%2020%2010%2032l12%2012M42%2020l12%2012-12%2012M36%2016%2028%2048%27%20fill%3D%27none%27%20stroke%3D%27%237ee787%27%20stroke-width%3D%275%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E">
+  <link id="app-styles" rel="stylesheet" href="./style.css?v=programming-2">
+</head>
+<body>
+  <div id="sgml-library-app" class="app-shell">
+    <aside id="library-panel" class="library-panel" aria-label="Programming guides">
+      <div class="library-header">
+        <div class="brand-lockup">
+          <div class="brand-copy">
+            <div class="brand-title">&lt;/&gt; Programming</div>
+            <div class="brand-subtitle">// coding guides</div>
+          </div>
+        </div>
+        <button id="close-library" class="icon-button drawer-close" type="button" aria-label="Close menu" title="Close menu">×</button>
+      </div>
+
+      <form id="document-search-form" class="library-search-wrap" role="search" aria-label="Search programming guides">
+        <label class="sr-only" for="document-search">Search guide titles</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <input id="document-search" type="search" placeholder="Search guides" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <button id="document-search-go" class="search-go-button" type="submit" aria-label="Go to next search match">Run</button>
+      </form>
+
+      <div class="list-heading-row">
+        <div>
+          <div class="list-heading">Guides</div>
+          <div id="library-count" class="list-subheading">Connecting to Google Drive…</div>
+        </div>
+        <button id="refresh-library" class="icon-button refresh-button" type="button" aria-label="Refresh guides" title="Refresh guides">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7.5 7.5 0 0 0-13.1-4.9L4 9"></path><path d="M4 17v-5h5"></path><path d="M5 12a7.5 7.5 0 0 0 13.1 4.9L20 15"></path></svg>
+        </button>
+      </div>
+
+      <div id="document-list" class="document-list" role="list" aria-live="polite">
+        <div class="list-placeholder"><span class="spinner"></span><span>Loading guides…</span></div>
+      </div>
+
+      <div class="library-footer">
+        <span class="online-indicator"></span>
+        <span>Google Drive folder</span>
+      </div>
+    </aside>
+
+    <button id="drawer-backdrop" class="drawer-backdrop" type="button" aria-label="Close guides menu" aria-hidden="true" tabindex="-1"></button>
+
+    <main class="reader-shell">
+      <header class="reader-topbar">
+        <div class="reader-topbar-left">
+          <h1 id="reader-heading">Programming guides</h1>
+        </div>
+        <div class="reader-topbar-right">
+          <button id="refresh-document" class="icon-button refresh-button reader-refresh-button" type="button" aria-label="Refresh current guide" title="Refresh current guide" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5"></path><path d="M19 12a7.5 7.5 0 0 0-13.1-4.9L4 9"></path><path d="M4 17v-5h5"></path><path d="M5 12a7.5 7.5 0 0 0 13.1 4.9L20 15"></path></svg>
+          </button>
+          <div id="reader-status" class="reader-status"><span class="status-dot"></span><span>Ready</span></div>
+          <button id="open-library" class="menu-button" type="button" aria-label="Open guides" aria-expanded="false" title="Open guides">
+            <svg class="menu-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="reader-content" aria-label="Rendered guide">
+        <div id="welcome-state" class="welcome-state">
+          <h2>Choose a programming guide</h2>
+          <p>Select a file from the Google Drive folder to start coding along.</p>
+          <button id="welcome-open-library" class="primary-button" type="button">Browse guides</button>
+        </div>
+        <div id="loading-state" class="document-loading" hidden>
+          <span class="large-spinner" aria-hidden="true"></span>
+          <strong>Compiling your guide</strong>
+          <span id="loading-detail">Fetching the file from Google Drive…</span>
+        </div>
+        <div id="document-error" class="document-error" hidden role="alert">
+          <h2>Couldn’t load this guide</h2>
+          <p id="document-error-message">Please try again.</p>
+          <button id="retry-document" class="secondary-button" type="button">Try again</button>
+        </div>
+        <article id="render-surface" class="render-surface" hidden>
+          <div id="sgml-embed-host" class="sgml-embed-host"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <div id="sgml-toast-wrap">
+    <div id="sgml-toast-card" class="toast-card is-info" role="status" aria-live="polite" aria-atomic="true">
+      <span id="sgml-toast-icon" class="toast-icon" aria-hidden="true">i</span>
+      <span id="sgml-toast-message" class="toast-message"></span>
+      <button id="sgml-toast-dismiss" class="toast-dismiss" type="button" aria-label="Dismiss notification">×</button>
+    </div>
+  </div>
+
+  <!-- Documents are shown by the hosted SGML viewer embed (see js/embed-runtime.js). -->
+  <script defer src="./js/embed-runtime.js?v=20261204-programming-2"></script>
+  <script defer src="./js/search-indexer.js?v=20261204-programming-2"></script>
+  <script defer src="./js/drive-library.js?v=20261204-programming-2"></script>
+  <script defer src="./js/app.js?v=20261204-programming-2"></script>
+</body>
+</html>
